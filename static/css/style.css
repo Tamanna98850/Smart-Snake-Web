@@ -1,0 +1,687 @@
+/* ============================================================
+   GLOBAL
+============================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #152238,
+            #05070b 70%
+        );
+
+    color: white;
+
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   HOME
+============================================================ */
+
+.home-body {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.home-container {
+    width: 90%;
+
+    max-width: 850px;
+
+    padding: 50px;
+}
+
+
+.snake-logo {
+    font-size: 80px;
+
+    margin-bottom: 10px;
+}
+
+
+.home-container h1 {
+    font-size: 64px;
+
+    letter-spacing: 5px;
+
+    color: #00ff9d;
+
+    text-shadow:
+        0 0 15px
+        rgba(0,255,157,0.5);
+}
+
+
+.home-container h2 {
+    font-size: 25px;
+
+    margin-top: 10px;
+
+    color: #8fa8c9;
+}
+
+
+.home-container p {
+    margin-top: 20px;
+
+    color: #b9c6d8;
+
+    font-size: 18px;
+}
+
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.home-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 40px;
+}
+
+
+.main-button,
+.start-button,
+.controls button,
+.page-buttons a {
+    display: inline-block;
+
+    padding: 14px 25px;
+
+    border-radius: 10px;
+
+    border: 1px solid
+        rgba(255,255,255,0.1);
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f9d69,
+            #00c97b
+        );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+
+.main-button:hover,
+.start-button:hover,
+.controls button:hover,
+.page-buttons a:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,255,157,0.25);
+}
+
+
+/* ============================================================
+   FEATURES
+============================================================ */
+
+.features {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-top: 60px;
+}
+
+
+.features div {
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+}
+
+
+.features span {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 13px;
+
+    color: #9eabc0;
+}
+
+
+/* ============================================================
+   PLAYER PAGE
+============================================================ */
+
+.player-container {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.player-card {
+    width: 430px;
+
+    padding: 45px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(15,25,40,0.9);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 20px 70px
+        rgba(0,0,0,0.5);
+}
+
+
+.big-snake {
+    font-size: 65px;
+}
+
+
+.player-card h1 {
+    margin-top: 15px;
+
+    color: #00ff9d;
+}
+
+
+.player-card p {
+    margin: 15px 0 25px;
+
+    color: #9eabc0;
+}
+
+
+.player-card input {
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        #34445b;
+
+    background:
+        #080d15;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+
+.player-card input:focus {
+    border-color:
+        #00ff9d;
+}
+
+
+.start-button {
+    width: 100%;
+
+    margin-top: 18px;
+}
+
+
+.back-link {
+    display: block;
+
+    margin-top: 25px;
+
+    color: #9eabc0;
+
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   GAME
+============================================================ */
+
+.game-body {
+    background:
+        #05080e;
+
+    overflow-x: hidden;
+}
+
+
+.game-wrapper {
+    width: 680px;
+
+    max-width: 95%;
+
+    margin: auto;
+
+    padding: 25px 0 50px;
+}
+
+
+.game-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+
+.game-header h1 {
+    color: #00ff9d;
+
+    font-size: 28px;
+}
+
+
+.game-header p {
+    color: #8fa8c9;
+
+    margin-top: 5px;
+}
+
+
+.player-display {
+    text-align: right;
+
+    color: #77869b;
+}
+
+
+.player-display strong {
+    display: block;
+
+    color: white;
+
+    margin-top: 4px;
+}
+
+
+/* ============================================================
+   STATS
+============================================================ */
+
+.stats-bar {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+
+.stat-box {
+    background:
+        #101a29;
+
+    border:
+        1px solid
+        #1d2c42;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    text-align: center;
+}
+
+
+.stat-box span {
+    display: block;
+
+    color: #73839a;
+
+    font-size: 11px;
+}
+
+
+.stat-box strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #00ff9d;
+
+    font-size: 21px;
+}
+
+
+/* ============================================================
+   CANVAS
+============================================================ */
+
+.arena-container {
+    display: flex;
+
+    justify-content: center;
+
+    background:
+        #08111f;
+
+    border-radius: 15px;
+
+    padding: 10px;
+
+    border:
+        1px solid
+        #1c2b40;
+}
+
+
+#gameCanvas {
+    width: 600px;
+
+    height: 600px;
+
+    max-width: 100%;
+
+    display: block;
+
+    border-radius: 8px;
+}
+
+
+/* ============================================================
+   CONTROLS
+============================================================ */
+
+.controls {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.instructions {
+    text-align: center;
+
+    color: #718098;
+
+    margin-top: 18px;
+}
+
+
+/* ============================================================
+   GENERAL PAGES
+============================================================ */
+
+.page-container {
+    width: 95%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 50px 0;
+}
+
+
+.page-container h1 {
+    color: #00ff9d;
+
+    text-align: center;
+}
+
+
+.page-container > p {
+    text-align: center;
+
+    color: #8fa8c9;
+
+    margin-top: 10px;
+
+    margin-bottom: 35px;
+}
+
+
+/* ============================================================
+   LEADERBOARD
+============================================================ */
+
+.table-container {
+    overflow-x: auto;
+
+    background:
+        #0b1421;
+
+    border-radius: 15px;
+
+    padding: 10px;
+}
+
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+th,
+td {
+    padding: 15px;
+
+    text-align: center;
+
+    border-bottom:
+        1px solid
+        #1b2a3d;
+}
+
+
+th {
+    color: #00ff9d;
+
+    background:
+        #101d2e;
+}
+
+
+td {
+    color: #dce5ef;
+}
+
+
+tr:hover td {
+    background:
+        rgba(0,255,157,0.04);
+}
+
+
+/* ============================================================
+   ANALYTICS
+============================================================ */
+
+.analytics-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.analytics-card {
+    padding: 30px;
+
+    background:
+        #0d1827;
+
+    border:
+        1px solid
+        #1d2c42;
+
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+
+.analytics-card span {
+    display: block;
+
+    color: #8fa8c9;
+
+    margin-bottom: 12px;
+}
+
+
+.analytics-card strong {
+    font-size: 38px;
+
+    color: #00ff9d;
+}
+
+
+.analytics-message {
+    margin-top: 30px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    background:
+        rgba(0,255,157,0.05);
+
+    border:
+        1px solid
+        rgba(0,255,157,0.15);
+
+    color: #b9c6d8;
+}
+
+
+/* ============================================================
+   PAGE BUTTONS
+============================================================ */
+
+.page-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 35px;
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 700px) {
+
+    .home-container h1 {
+        font-size: 40px;
+    }
+
+
+    .features {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .game-header {
+        flex-direction: column;
+
+        gap: 10px;
+
+        text-align: center;
+    }
+
+
+    .player-display {
+        text-align: center;
+    }
+
+
+    .stats-bar {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .analytics-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+}

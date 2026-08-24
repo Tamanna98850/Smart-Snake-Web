@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Analytics | Smart Snake</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🐍 SMART SNAKE
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/game">
+                Game
+            </a>
+
+            <a href="/leaderboard">
+                Leaderboard
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="content-page">
+
+
+        <h1>
+            📊 GAME ANALYTICS
+        </h1>
+
+
+        <p>
+            Player performance dashboard
+        </p>
+
+
+        <div class="analytics-grid">
+
+
+            <div class="analytics-card">
+
+                <span>
+                    🎮
+                </span>
+
+                <small>
+                    TOTAL GAMES
+                </small>
+
+                <strong id="totalGames">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    🏆
+                </span>
+
+                <small>
+                    HIGHEST SCORE
+                </small>
+
+                <strong id="highestScore">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    📈
+                </span>
+
+                <small>
+                    AVERAGE SCORE
+                </small>
+
+                <strong id="averageScore">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    🚀
+                </span>
+
+                <small>
+                    HIGHEST LEVEL
+                </small>
+
+                <strong id="highestLevel">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    🔥
+                </span>
+
+                <small>
+                    AVERAGE COMBO
+                </small>
+
+                <strong id="averageCombo">
+                    0
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="analytics-message">
+
+            🐍 Keep playing to generate
+            more performance data!
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='js/analytics.js') }}"
+></script>
+
+
+</body>
+
+</html>

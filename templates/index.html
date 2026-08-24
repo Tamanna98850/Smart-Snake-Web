@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Snake | AI Game Arena</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="home-body">
+
+    <div class="home-container">
+
+        <div class="snake-logo">
+            🐍
+        </div>
+
+        <h1>
+            SMART SNAKE
+        </h1>
+
+        <h2>
+            AI GAME ARENA
+        </h2>
+
+        <p>
+            Collect Food • Avoid Obstacles • Build Your Combo
+        </p>
+
+        <div class="home-buttons">
+
+            <a href="{{ url_for('player') }}"
+               class="main-button">
+                🎮 PLAY GAME
+            </a>
+
+            <a href="{{ url_for('leaderboard') }}"
+               class="main-button">
+                🏆 LEADERBOARD
+            </a>
+
+            <a href="{{ url_for('analytics') }}"
+               class="main-button">
+                📊 ANALYTICS
+            </a>
+
+        </div>
+
+        <div class="features">
+
+            <div>
+                🧠
+                <span>AI Inspired</span>
+            </div>
+
+            <div>
+                ⚡
+                <span>Combo System</span>
+            </div>
+
+            <div>
+                🏆
+                <span>Leaderboard</span>
+            </div>
+
+            <div>
+                📊
+                <span>Analytics</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

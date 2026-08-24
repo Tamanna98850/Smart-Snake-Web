@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Snake | Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <h1>
+            📊 GAME ANALYTICS
+        </h1>
+
+        <p>
+            Smart Snake performance dashboard
+        </p>
+
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+
+                <span>
+                    🎮 Total Games
+                </span>
+
+                <strong>
+                    {{ total_games }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    ⭐ Total Score
+                </span>
+
+                <strong>
+                    {{ total_score }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    🏆 Highest Score
+                </span>
+
+                <strong>
+                    {{ highest_score }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    🍎 Food Collected
+                </span>
+
+                <strong>
+                    {{ total_food }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <span>
+                    📈 Average Score
+                </span>
+
+                <strong>
+                    {{ average_score }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="analytics-message">
+
+            🧠
+            Keep playing to improve your score
+            and reach the top of the leaderboard!
+
+        </div>
+
+
+        <div class="page-buttons">
+
+            <a href="{{ url_for('home') }}">
+                🏠 Home
+            </a>
+
+            <a href="{{ url_for('player') }}">
+                🎮 Play Game
+            </a>
+
+            <a href="{{ url_for('leaderboard') }}">
+                🏆 Leaderboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

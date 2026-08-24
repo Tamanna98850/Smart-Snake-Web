@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Snake | Player</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="player-page">
+
+
+    <!-- ========================= -->
+    <!-- NAVBAR -->
+    <!-- ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🐍 Smart Snake
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/player">
+                Player
+            </a>
+
+            <a href="/leaderboard">
+                Leaderboard
+            </a>
+
+            <a href="/analytics">
+                Analytics
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ========================= -->
+    <!-- PLAYER SECTION -->
+    <!-- ========================= -->
+
+    <main class="player-container">
+
+        <div class="player-card">
+
+            <div class="player-icon">
+                👤
+            </div>
+
+            <h1>
+                Welcome to Smart Snake
+            </h1>
+
+            <p class="subtitle">
+                Enter your name to enter the Game Arena
+            </p>
+
+
+            <!-- PLAYER NAME -->
+
+            <label for="playerName">
+                Player Name
+            </label>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="20"
+                autocomplete="off"
+            >
+
+
+            <p id="errorMessage"
+               class="error-message">
+            </p>
+
+
+            <!-- START BUTTON -->
+
+            <button
+                id="startGameButton"
+                class="start-btn">
+
+                🐍 ENTER GAME ARENA
+
+            </button>
+
+
+            <!-- BACK BUTTON -->
+
+            <a href="/"
+               class="back-btn">
+
+                ← Back to Home
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================= -->
+
+    <script>
+
+        const playerInput =
+            document.getElementById("playerName");
+
+        const startButton =
+            document.getElementById("startGameButton");
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+
+        /*
+         * Load saved player name
+         */
+
+        const savedPlayer =
+            localStorage.getItem(
+                "smartSnakePlayer"
+            );
+
+
+        if (savedPlayer) {
+
+            playerInput.value =
+                savedPlayer;
+
+        }
+
+
+        /*
+         * Start Game
+         */
+
+        function startGame() {
+
+            const playerName =
+                playerInput.value.trim();
+
+
+            /*
+             * Validate name
+             */
+
+            if (playerName.length === 0) {
+
+                errorMessage.textContent =
+                    "⚠️ Please enter your name.";
+
+                playerInput.focus();
+
+                return;
+
+            }
+
+
+            if (playerName.length < 2) {
+
+                errorMessage.textContent =
+                    "⚠️ Name must contain at least 2 characters.";
+
+                playerInput.focus();
+
+                return;
+
+            }
+
+
+            /*
+             * Save player name
+             */
+
+            localStorage.setItem(
+                "smartSnakePlayer",
+                playerName
+            );
+
+
+            /*
+             * Go to Game
+             */
+
+            window.location.href =
+                "/game?player=" +
+                encodeURIComponent(playerName);
+
+        }
+
+
+        /*
+         * Button click
+         */
+
+        startButton.addEventListener(
+            "click",
+            startGame
+        );
+
+
+        /*
+         * Enter key
+         */
+
+        playerInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    startGame();
+
+                }
+
+            }
+        );
+
+
+        /*
+         * Remove error while typing
+         */
+
+        playerInput.addEventListener(
+            "input",
+            function() {
+
+                errorMessage.textContent = "";
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

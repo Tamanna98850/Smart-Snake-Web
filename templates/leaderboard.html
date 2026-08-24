@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Snake | Leaderboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <h1>
+            🏆 SMART SNAKE LEADERBOARD
+        </h1>
+
+        <p>
+            Top players and their best performances
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Player
+                        </th>
+
+                        <th>
+                            Score
+                        </th>
+
+                        <th>
+                            Level
+                        </th>
+
+                        <th>
+                            Food
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for game in games %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            🐍 {{ game["player_name"] }}
+                        </td>
+
+                        <td>
+                            ⭐ {{ game["score"] }}
+                        </td>
+
+                        <td>
+                            {{ game["level"] }}
+                        </td>
+
+                        <td>
+                            {{ game["food_eaten"] }}
+                        </td>
+
+                        <td>
+                            {{ game["created_at"] }}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="6">
+                            No games played yet.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="page-buttons">
+
+            <a href="{{ url_for('home') }}">
+                🏠 Home
+            </a>
+
+            <a href="{{ url_for('player') }}">
+                🎮 Play Game
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                📊 Analytics
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

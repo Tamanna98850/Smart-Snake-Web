@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Snake | Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="game-body">
+
+    <div class="game-wrapper">
+
+        <!-- HEADER -->
+
+        <div class="game-header">
+
+            <div>
+
+                <h1>
+                    🐍 SMART SNAKE
+                </h1>
+
+                <p>
+                    AI GAME ARENA
+                </p>
+
+            </div>
+
+            <div class="player-display">
+
+                PLAYER
+
+                <strong>
+                    {{ player_name }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- GAME INFORMATION -->
+
+        <div class="stats-bar">
+
+            <div class="stat-box">
+
+                <span>
+                    SCORE
+                </span>
+
+                <strong id="score">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>
+                    LEVEL
+                </span>
+
+                <strong id="level">
+                    1
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>
+                    FOOD
+                </span>
+
+                <strong id="foodCount">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>
+                    COMBO
+                </span>
+
+                <strong id="combo">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- GAME -->
+
+        <div class="arena-container">
+
+            <canvas
+                id="gameCanvas"
+                width="600"
+                height="600">
+            </canvas>
+
+        </div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+
+            <button id="pauseBtn">
+                ⏸ PAUSE
+            </button>
+
+            <button id="restartBtn">
+                🔄 RESTART
+            </button>
+
+            <a href="{{ url_for('home') }}">
+                🏠 HOME
+            </a>
+
+        </div>
+
+
+        <p class="instructions">
+
+            Use
+            <b>Arrow Keys</b>
+            or
+            <b>W A S D</b>
+            to control the snake.
+
+        </p>
+
+    </div>
+
+
+    <!-- GAME DATA -->
+
+    <script>
+
+        const PLAYER_NAME =
+            {{ player_name | tojson }};
+
+    </script>
+
+
+    <!-- GAME JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/game.js') }}">
+    </script>
+
+</body>
+
+</html>
